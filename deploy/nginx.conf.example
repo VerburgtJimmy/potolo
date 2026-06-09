@@ -1,0 +1,54 @@
+# Reference only — Ploi manages the real vhosts + Let's Encrypt SSL.
+# Two upstreams on one box: the SvelteKit node server and the Go ingest service.
+
+# App: dashboard + JSON API + billing  (SvelteKit on 127.0.0.1:3000)
+server {
+    server_name potolo.app www.potolo.app;
+
+    # Compression — keeps the app assets (and the tracking script, when served from
+    # here) small over the wire.
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 256;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    # Security headers. CSP is intentionally omitted: it needs app-specific testing
+    # (SvelteKit can emit a managed one via kit.csp). The rest are safe defaults.
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    # listen / SSL added by Ploi (Let's Encrypt)
+}
+
+# Ingestion: the public event endpoint  (Go on 127.0.0.1:8081)
+server {
+    server_name events.potolo.app;
+
+    gzip on;
+    gzip_min_length 256;
+    gzip_types application/javascript;
+    add_header X-Content-Type-Options "nosniff" always;
+
+    # The Go service rate-limits per IP (INGEST_RATE/BURST). For defense-in-depth you
+    # can also throttle at the edge — add this to the http{} block:
+    #   limit_req_zone $binary_remote_addr zone=ingest:10m rate=50r/s;
+    # then wrap the event location:
+    #   location = /api/event { limit_req zone=ingest burst=100 nodelay; proxy_pass http://127.0.0.1:8081; ...headers... }
+
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; # ingest reads this
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    # listen / SSL added by Ploi (Let's Encrypt)
+}

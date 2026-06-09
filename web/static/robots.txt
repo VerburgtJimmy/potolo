@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /sites
+Disallow: /account
+Disallow: /login
+Disallow: /signup
+Disallow: /logout
+Disallow: /setup-2fa
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /api/
+
+Sitemap: https://potolo.app/sitemap.xml

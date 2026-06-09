@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# SvelteKit / Vite
+web/.svelte-kit/
+web/build/
+web/.vite/
+web/vite.config.ts.timestamp-*
+
+# Go
+ingest/potolo-ingest
+ingest/ingest
+ingest/bin/
+*.test
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+deploy/.env
+deploy/*.local
+
+# Fonts (self-host locally; do not commit licensed binaries unless OFL is bundled)
+# (Space Grotesk + Space Mono are OFL — committing them is fine; drop them in web/static/fonts/)
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/

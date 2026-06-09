@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ─── Typeface ─────────────────────────────────────────────────────────────
+   Self-hosted, no CDN. Drop the WOFF2 files in static/fonts/ (see README there).
+   Space Grotesk: variable 300–700 (UI + data numbers via tabular-nums).
+   Space Mono: 400 + 700 for code/IDs/secrets/timestamps (not the stat numbers). */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/SpaceMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/SpaceMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Map every CSS var to a Tailwind colour utility. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar tokens — the analytics dashboard left-nav. */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Skeleton shimmer for loading tables/charts. */
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  @keyframes skeleton { to { background-position: -200% 0; } }
+}
+
+/* ─── Light (warm neutrals, derived from clay) ─────────────────────────────── */
+:root {
+  --radius: 0.5rem;               /* 8px anchor; corners stay straight (no xl+) */
+  --background: #FFFFFF;          /* pure white */
+  --foreground: #18181B;          /* neutral near-black */
+  --card: #FFFFFF;               /* same as page; cards separate via border */
+  --card-foreground: #18181B;
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
+  --primary: #D97757;            /* CLAY — pops on the clean white. Keep it scarce. */
+  --primary-foreground: #FFFFFF; /* white on clay — buttons/avatars/dots */
+  --secondary: --alpha(var(--color-black) / 4%);
+  --secondary-foreground: #18181B;
+  --muted: --alpha(var(--color-black) / 4%);
+  --muted-foreground: #71717A;   /* neutral grey */
+  --accent: #F4F4F5;             /* neutral hover surface */
+  --accent-foreground: #18181B;
+  /* Status trio — vivid brand set (= Web Vitals BAND_COLOR in lib/vitals.ts).
+     Pattern: the FULL colour is the text/icon (text-success / -warning / -destructive),
+     a MUTED tint of it is the background (bg-success/10, etc). Same colour, light + dark. */
+  --destructive: #FF2F00;
+  --destructive-foreground: #FF2F00;
+  --success: #33C758;
+  --success-foreground: #33C758;
+  --warning: #FFA600;
+  --warning-foreground: #FFA600;
+  --info: #2F6FED;
+  --info-foreground: #1B4DBF;
+  --border: --alpha(var(--color-black) / 8%);
+  --input: --alpha(var(--color-black) / 10%);
+  --ring: #D97757;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: color-mix(in srgb, #18181B 64%, var(--sidebar));
+  --sidebar-primary: #D97757;
+  --sidebar-primary-foreground: #2A1712;
+  --sidebar-accent: --alpha(var(--color-black) / 4%);
+  --sidebar-accent-foreground: #18181B;
+  --sidebar-border: --alpha(var(--color-black) / 6%);
+  --sidebar-ring: #D97757;
+}
+
+/* ─── Dark (warm-tinted near-black; clay lightened for legibility) ──────────── */
+.dark {
+  --background: #0B0B0C;          /* neutral near-black */
+  --foreground: #FAFAFA;
+  --card: #161618;
+  --card-foreground: #FAFAFA;
+  --popover: #161618;
+  --popover-foreground: #FAFAFA;
+  --primary: #E08A6A;            /* lightened clay */
+  --primary-foreground: #FFFFFF; /* white on clay */
+  --secondary: --alpha(var(--color-white) / 4%);
+  --secondary-foreground: #FAFAFA;
+  --muted: --alpha(var(--color-white) / 4%);
+  --muted-foreground: #A1A1AA;
+  --accent: #1F1F23;
+  --accent-foreground: #FAFAFA;
+  --destructive: #FF2F00;
+  --destructive-foreground: #FF2F00;
+  --success: #33C758;
+  --success-foreground: #33C758;
+  --warning: #FFA600;
+  --warning-foreground: #FFA600;
+  --info: #5B86F0;
+  --info-foreground: #93B0F7;
+  --border: --alpha(var(--color-white) / 8%);
+  --input: --alpha(var(--color-white) / 10%);
+  --ring: #E08A6A;
+  --sidebar: #0B0B0C;
+  --sidebar-foreground: color-mix(in srgb, #FAFAFA 64%, var(--sidebar));
+  --sidebar-primary: #E08A6A;
+  --sidebar-primary-foreground: #25140E;
+  --sidebar-accent: --alpha(var(--color-white) / 4%);
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: --alpha(var(--color-white) / 6%);
+  --sidebar-ring: #E08A6A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  /* Numbers align by default; pair with `tabular-nums` on data cells. */
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
