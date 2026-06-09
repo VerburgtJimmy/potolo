@@ -172,6 +172,26 @@
 	</div>
 </section>
 
+<!-- Open-source tracker -->
+<section class="mx-auto max-w-5xl px-6 py-12">
+	<div
+		class="rounded-xl border border-border bg-card p-6 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-8"
+	>
+		<div>
+			<h2 class="font-medium">Read the script we serve</h2>
+			<p class="mt-2 max-w-xl text-sm text-muted-foreground">
+				The tracker is MIT-licensed and served unminified — about 80 lines of plain JavaScript, no
+				dependencies. What you read is exactly what runs on your site.
+			</p>
+		</div>
+		<div class="mt-4 shrink-0 sm:mt-0">
+			<Button variant="ghost" href="https://events.potolo.app/script.js" fullWidth={false}>
+				View the source
+			</Button>
+		</div>
+	</div>
+</section>
+
 <!-- Trust strip -->
 <section class="mx-auto max-w-5xl px-6 py-12">
 	<div class="grid gap-6 sm:grid-cols-3">

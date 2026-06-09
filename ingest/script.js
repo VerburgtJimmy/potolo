@@ -1,3 +1,7 @@
+/*! Potolo tracker — potolo.app — MIT license (see https://potolo.app/how-it-works).
+ * Served unminified on purpose: what you read is what runs. No cookies, no
+ * fingerprinting, no identifiers — pageviews, SPA navigations and Core Web
+ * Vitals only. */
 (function () {
   var s = document.currentScript;
   if (!s) return;
